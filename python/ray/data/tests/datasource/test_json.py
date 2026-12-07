@@ -362,6 +362,16 @@ def test_jsonl_rejects_unsupported_args(tmp_path, param, value):
         ray.data.read_json(path, lines=True, **{param: value})
 
 
+@pytest.mark.parametrize("datasource_v2", [False, True], indirect=True)
+@pytest.mark.parametrize("include_paths", ["src", ""])
+def test_read_json_rejects_string_include_paths(
+    tmp_path, datasource_v2, include_paths
+):
+    path = os.path.join(tmp_path, "test.jsonl")
+    with pytest.raises(TypeError, match="include_paths must be a bool"):
+        ray.data.read_json(path, include_paths=include_paths)
+
+
 def test_json_write(
     ray_start_regular_shared, tmp_path, target_max_block_size_infinite_or_default
 ):

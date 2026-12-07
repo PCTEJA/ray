@@ -452,3 +452,13 @@ def test_csv_input_files_v1(ray_start_regular_shared, tmp_path, restore_data_con
     path = os.path.join(tmp_path, "test1.csv")
     pd.DataFrame({"one": [1, 2, 3]}).to_csv(path, index=False)
     assert ray.data.read_csv(path).input_files() == [_unwrap_protocol(path)]
+
+
+@pytest.mark.parametrize("datasource_v2", [False, True], indirect=True)
+@pytest.mark.parametrize("include_paths", ["src", ""])
+def test_read_csv_rejects_string_include_paths(
+    tmp_path, datasource_v2, include_paths
+):
+    path = os.path.join(tmp_path, "test.csv")
+    with pytest.raises(TypeError, match="include_paths must be a bool"):
+        ray.data.read_csv(path, include_paths=include_paths)

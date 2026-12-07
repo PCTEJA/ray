@@ -2493,6 +2493,9 @@ def read_json(
         :class:`~ray.data.Dataset` producing records read from the specified paths.
     """  # noqa: E501
 
+    if not isinstance(include_paths, bool):
+        raise TypeError("include_paths must be a bool")
+
     if lines:
         incompatible_params = {
             "filesystem": filesystem,
@@ -2792,6 +2795,9 @@ def read_csv(
 
     if not isinstance(validate_chunk_boundaries, bool):
         raise TypeError("validate_chunk_boundaries must be a bool")
+
+    if not isinstance(include_paths, bool):
+        raise TypeError("include_paths must be a bool")
 
     if (
         DataContext.get_current().use_datasource_v2
